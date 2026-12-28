@@ -35,6 +35,9 @@ jobs:
         id: claude
         uses: anthropics/claude-code-action@v1
         with:
+          # Don't run on pull requests from forks, whoever mentions @claude
+          allow_fork_prs: "false"
+
           # Authenticate to the Claude API via Workload Identity Federation
           # (the workflow's OIDC token is exchanged for a short-lived access
           # token) instead of a static API key.
@@ -45,5 +48,5 @@ jobs:
           # --permission-mode auto: a tool call that needs permission and that the allowed tools
           # do not cover runs only if Claude Code's safety review passes it. The action sets
           # --permission-mode acceptEdits for @claude mentions, and this one, which comes after it, wins.
-          claude_args: "--model claude-sonnet-4-6 --permission-mode auto"
+          claude_args: "--model claude-sonnet-5-5 --permission-mode auto"
 
